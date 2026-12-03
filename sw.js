@@ -1,9 +1,9 @@
-const VERSION="67";
+const VERSION="68";
 const CACHE=`marco-hub-native-v${VERSION}`;
 const SHELL=[
-  "./?hub=67",
-  "./index.html?hub=67",
-  "./hub-ui-v64.css?v=64",
+  "./?hub=68",
+  "./index.html?hub=68",
+  "./hub-ui-v68.css?v=68",
   "./manifest.webmanifest?v=64",
   "./hub-icon-180-v64.png?v=64",
   "./hub-icon-192-v64.png",
@@ -31,7 +31,7 @@ self.addEventListener("fetch",e=>{
  const c=caches.open(FAST_CACHE);
  const live=c.then(async cache=>{const res=await fetch(req,{cache:data?"no-store":"no-cache"});if(res.ok)await cache.put(key,res.clone());return res;});
  const cached=c.then(cache=>cache.match(key));
- if(data){e.respondWith(live.catch(async()=>await cached||Response.error()));return;}
+ if(data||req.mode==="navigate"){e.respondWith(live.catch(async()=>await cached||Response.error()));return;}
  e.waitUntil(live.then(()=>{},()=>{}));
  e.respondWith(cached.then(hit=>hit||live).catch(()=>Response.error()));
 });
