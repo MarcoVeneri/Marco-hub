@@ -1,9 +1,9 @@
-const VERSION="69";
+const VERSION="70";
 const CACHE=`marco-hub-native-v${VERSION}`;
 const SHELL=[
-  "./?hub=69",
-  "./index.html?hub=69",
-  "./hub-ui-v69.css?v=69",
+  "./?hub=70",
+  "./index.html?hub=70",
+  "./hub-ui-v70.css?v=70",
   "./manifest.webmanifest?v=64",
   "./hub-icon-180-v64.png?v=64",
   "./hub-icon-192-v64.png",
