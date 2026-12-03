@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#edf4fb" media="(prefers-color-scheme:light)">
-<meta name="theme-color" content="#191e24" media="(prefers-color-scheme:dark)">
+<meta name="theme-color" content="#eef2ff" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#141426" media="(prefers-color-scheme:dark)">
 <meta name="color-scheme" content="light dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -52,15 +52,8 @@ button,a{font:inherit;-webkit-tap-highlight-color:transparent}button{cursor:poin
 @media(max-width:370px){.titleWrap h1{font-size:31px}.topBadge{display:none}.appTile{min-height:106px}.appName{font-size:14px}}
 @media(max-width:760px) and (display-mode:standalone){.main{padding-top:max(calc(env(safe-area-inset-top,0px) + 18px),60px)}}
 </style>
-<link rel="stylesheet" href="./hub-ui-v64.css?v=64">
-<script id="hub-native-build-67">
-(function(){
-  try{
-    const u=new URL(location.href);
-    if(u.searchParams.get('hub')!=='67'){u.searchParams.set('hub','67');location.replace(u.toString());return;}
-  }catch(e){}
-})();
-</script>
+<link rel="stylesheet" href="./hub-ui-v68.css?v=68">
+
 <style>@media(max-width:760px){.main{padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))!important}} .bottomNav{display:none!important}</style>
 </head>
 <body>
@@ -76,7 +69,7 @@ button,a{font:inherit;-webkit-tap-highlight-color:transparent}button{cursor:poin
     <div class="sideProfile"><span class="profileBubble">M</span><span>Marco</span></div>
   </aside>
   <main class="main">
-    <header class="top"><div class="titleWrap"><h1>Marco Hub</h1><p class="subtitle">Tutto quello che usi, in un solo posto.</p></div><div class="topBadge">Sincronizzato</div></header>
+    <header class="top"><div class="titleWrap"><h1>Marco Hub</h1><p class="subtitle">Tutto quello che usi, in un solo posto.</p></div><div class="topBadge">9 app</div></header>
     <section>
       <div class="sectionHead"><h2>Le tue app</h2><span class="sectionHint">Tutto a un tap</span></div>
       <div class="appGrid">
@@ -100,10 +93,10 @@ button,a{font:inherit;-webkit-tap-highlight-color:transparent}button{cursor:poin
 <script>
 (()=>{"use strict";const $=s=>document.querySelector(s);function weekendWithKids(sat){const anchor=new Date("2026-09-26T12:00:00+02:00"),s=new Date(sat);s.setHours(12,0,0,0);const weeks=Math.round((s-anchor)/(7*24*3600*1000));return Math.abs(weeks%2)===0}const calCursor=new Date();calCursor.setDate(1);function renderCalendar(){const y=calCursor.getFullYear(),m=calCursor.getMonth();$("#calTitle").textContent=new Intl.DateTimeFormat("it-IT",{month:"long",year:"numeric"}).format(calCursor);const first=new Date(y,m,1),last=new Date(y,m+1,0),start=(first.getDay()+6)%7;let html="";for(let i=0;i<start;i++)html+='<div class="calDay empty"></div>';for(let d=1;d<=last.getDate();d++){const dt=new Date(y,m,d),dow=dt.getDay();let cls="calDay",mark="";if(dow===6||dow===0){const sat=new Date(dt);if(dow===0)sat.setDate(dt.getDate()-1);if(weekendWithKids(sat)){cls+=" withKids";mark="♥"}}html+='<div class="'+cls+'"><div class="calNum">'+d+'</div>'+(mark?'<div class="calMark">'+mark+'</div>':'')+'</div>'}$("#calGrid").innerHTML=html}function openCalendar(){const m=$("#kidsCalendar");m.classList.add("open");m.setAttribute("aria-hidden","false");renderCalendar();document.body.style.overflow="hidden"}function closeCalendar(){const m=$("#kidsCalendar");m.classList.remove("open");m.setAttribute("aria-hidden","true");document.body.style.overflow=""}async function alice(){try{const r=await fetch("/Alice-Job-Radar/data/jobs.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const j=await r.json(),parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Rome",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date()),o=Object.fromEntries(parts.map(x=>[x.type,x.value])),today=o.year+"-"+o.month+"-"+o.day,news=(j.jobs||[]).filter(x=>String(x.firstSeenAt||"").slice(0,10)===today).length;$("#aliceDot").className=news?"badgeDot":""}catch(e){}}$("#kidsCalendarBtn").addEventListener("click",openCalendar);$("#calClose").addEventListener("click",closeCalendar);$("#calPrev").addEventListener("click",()=>{calCursor.setMonth(calCursor.getMonth()-1);renderCalendar()});$("#calNext").addEventListener("click",()=>{calCursor.setMonth(calCursor.getMonth()+1);renderCalendar()});$("#kidsCalendar").addEventListener("click",e=>{if(e.target===$("#kidsCalendar"))closeCalendar()});alice();})();
 </script>
-<script id="hub-sw-v67">
+<script id="hub-sw-v68">
 if('serviceWorker' in navigator){
   window.addEventListener('load',async()=>{
-    try{const r=await navigator.serviceWorker.register('./sw.js?v=67',{updateViaCache:'none'});await r.update();}catch(e){}
+    try{const r=await navigator.serviceWorker.register('./sw.js?v=68',{updateViaCache:'none'});await r.update();}catch(e){}
   });
 }
 </script>
