@@ -1,37 +1,29 @@
-const VERSION="71";
-const CACHE=`marco-hub-native-v${VERSION}`;
-const SHELL=[
-  "./?hub=71",
-  "./index.html?hub=71",
-  "./hub-ui-v71.css?v=71",
-  "./manifest.webmanifest?v=64",
-  "./hub-icon-180-v64.png?v=64",
-  "./hub-icon-192-v64.png",
-  "./hub-icon-512-v64.png"
-];
-
-const FAST_CACHE=CACHE+"-fast3";
+const VERSION="72";
+const CACHE="marco-hub-v"+VERSION;
 const scope=new URL(self.registration.scope);
-const keyFor=req=>req.mode==="navigate"?new URL("index.html",scope).href:req;
-self.addEventListener("install",e=>e.waitUntil((async()=>{
- const c=await caches.open(FAST_CACHE);
- await Promise.allSettled(SHELL.map(async path=>{const url=new URL(path,scope);const res=await fetch(url,{cache:"reload"});if(res.ok){await c.put(url,res.clone());if(url.pathname===scope.pathname||url.pathname===scope.pathname+"index.html")await c.put(new URL("index.html",scope),res.clone());}}));
+const HOME=new URL("index.html",scope).href;
+const isHome=html=>html.includes('name="hub-build" content="'+VERSION+'"');
+async function freshHome(url){const u=new URL(url,scope);u.searchParams.set("_hub_build",VERSION);return fetch(u,{cache:"no-store"})}
+self.addEventListener("install",event=>event.waitUntil((async()=>{
+ const c=await caches.open(CACHE);
+ const response=await freshHome(HOME);
+ if(!response.ok||!isHome(await response.clone().text()))throw new Error("New shell not deployed yet");
+ await c.put(HOME,response);
+ await Promise.allSettled(["manifest.webmanifest?v=64","hub-icon-180-v64.png?v=64","hub-icon-192-v64.png","hub-icon-512-v64.png"].map(async path=>{const u=new URL(path,scope);const res=await fetch(u,{cache:"reload"});if(res.ok)await c.put(u,res)}));
  await self.skipWaiting();
 })()));
-self.addEventListener("activate",e=>e.waitUntil((async()=>{
- await Promise.all((await caches.keys()).filter(k=>k.startsWith("marco-hub")&&k!==FAST_CACHE).map(k=>caches.delete(k)));
+self.addEventListener("activate",event=>event.waitUntil((async()=>{
+ await Promise.all((await caches.keys()).filter(k=>k.startsWith("marco-hub")&&k!==CACHE).map(k=>caches.delete(k)));
  await self.clients.claim();
- const windows=await self.clients.matchAll({type:"window"}); await Promise.allSettled(windows.filter(c=>c.url.startsWith(scope.href)).map(c=>c.navigate(c.url)));
 })()));
-self.addEventListener("fetch",e=>{
- const req=e.request,u=new URL(req.url);
+self.addEventListener("fetch",event=>{
+ const req=event.request,u=new URL(req.url);
  if(req.method!=="GET"||u.origin!==scope.origin||!u.pathname.startsWith(scope.pathname))return;
- const data=/\\.json$/i.test(u.pathname);
- const key=data?u.origin+u.pathname:keyFor(req);
- const c=caches.open(FAST_CACHE);
- const live=c.then(async cache=>{const res=await fetch(req,{cache:data?"no-store":"no-cache"});if(res.ok)await cache.put(key,res.clone());return res;});
- const cached=c.then(cache=>cache.match(key));
- if(data||req.mode==="navigate"){e.respondWith(live.catch(async()=>await cached||Response.error()));return;}
- e.waitUntil(live.then(()=>{},()=>{}));
- e.respondWith(cached.then(hit=>hit||live).catch(()=>Response.error()));
+ if(req.mode==="navigate"){
+ event.respondWith((async()=>{
+ const c=await caches.open(CACHE);
+ try{const response=await freshHome(req.url);if(!response.ok)throw Error("HTTP "+response.status);if(isHome(await response.clone().text()))await c.put(HOME,response.clone());return response}catch(e){return await c.match(HOME)||Response.error()}
+ })());return;
+ }
+ event.respondWith((async()=>{const c=await caches.open(CACHE);try{const res=await fetch(req,{cache:"no-cache"});if(res.ok)await c.put(req,res.clone());return res}catch(e){return await c.match(req)||Response.error()}})());
 });
