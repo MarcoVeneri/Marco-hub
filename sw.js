@@ -1,5 +1,5 @@
 const VERSION="75";
-const CACHE="marco-hub-v"+VERSION;
+const CACHE="marco-hub-v"+VERSION+"-no-buoni";
 const scope=new URL(self.registration.scope);
 const HOME=new URL("trace-ui-v75.html",scope).href;
 const shellPaths=new Set(["","index.html","apple-home-v72.html","trace-ui.html","trace-ui-v74.html","trace-ui-v75.html"].map(p=>new URL(p,scope).pathname));
