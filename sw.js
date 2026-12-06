@@ -1,4 +1,4 @@
-const VERSION="72";
+const VERSION="73";
 const CACHE="marco-hub-v"+VERSION;
 const scope=new URL(self.registration.scope);
 const HOME=new URL("index.html",scope).href;
@@ -9,7 +9,7 @@ self.addEventListener("install",event=>event.waitUntil((async()=>{
  const response=await freshHome(HOME);
  if(!response.ok||!isHome(await response.clone().text()))throw new Error("New shell not deployed yet");
  await c.put(HOME,response);
- await Promise.allSettled(["manifest.webmanifest?v=64","hub-icon-180-v64.png?v=64","hub-icon-192-v64.png","hub-icon-512-v64.png"].map(async path=>{const u=new URL(path,scope);const res=await fetch(u,{cache:"reload"});if(res.ok)await c.put(u,res)}));
+ await Promise.allSettled(["manifest.webmanifest?v=73","hub-icon-180-v64.png?v=64","hub-icon-192-v64.png","hub-icon-512-v64.png"].map(async path=>{const u=new URL(path,scope);const res=await fetch(u,{cache:"reload"});if(res.ok)await c.put(u,res)}));
  await self.skipWaiting();
 })()));
 self.addEventListener("activate",event=>event.waitUntil((async()=>{
