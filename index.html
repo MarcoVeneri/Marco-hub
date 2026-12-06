@@ -9,12 +9,12 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Marco Hub">
-<link rel="manifest" href="./manifest.webmanifest?v=73">
+<link rel="manifest" href="./manifest.webmanifest?v=74">
 <link rel="icon" sizes="180x180" href="./hub-icon-180-v64.png?v=64" type="image/png">
 <link rel="apple-touch-icon" sizes="180x180" href="./hub-icon-180-v64.png?v=64">
 <title>Marco Hub</title>
 
-<meta name="hub-build" content="73">
+<meta name="hub-build" content="74">
 <style>
 
 /* TRACE UI 2.0 — Marco Hub / launcher board */
@@ -76,7 +76,7 @@ button{cursor:pointer}a:focus-visible,button:focus-visible{outline:3px solid var
 <a class="appTile orb-ricette" href="/AirFry-Ricette/" aria-label="Ricette"><span class="orb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v7a3 3 0 0 0 6 0V3M9 3v18M19 3c-3 2-4 5-4 9h4m0-9v18"/></svg></span><span class="appName">Ricette</span></a>
 <a class="appTile orb-buoni" href="/spesa/buoni/" aria-label="Buoni Spesa"><span class="orb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v4a2 2 0 1 0 0 4v4H3v-4a2 2 0 1 0 0-4V6Z"/><path d="M15 7v2m0 2v2m0 2v2"/></svg></span><span class="appName">Buoni Spesa</span></a>
 <button id="kidsCalendarBtn" class="appTile orb-kids" type="button" aria-label="Calendario figli"><span class="orb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21S2 15 2 8.5a5 5 0 0 1 10-1 5 5 0 0 1 10 1C22 15 12 21 12 21Z" fill="currentColor" stroke="none"/></svg></span><span class="appName">Con i figli</span></button>
-</nav><small class="buildLabel">Trace UI · v73</small></div>
+</nav><small class="buildLabel">Trace UI · v74</small></div>
 </main>
 
 <div id="kidsCalendar" class="calendarModal" aria-hidden="true"><div class="calendarSheet"><div class="calHead"><div><div class="calLabel">CALENDARIO FIGLI</div><div id="calTitle" class="calTitle">—</div></div><div class="calNav"><button id="calPrev" type="button" aria-label="Mese precedente">‹</button><button id="calNext" type="button" aria-label="Mese successivo">›</button><button id="calClose" type="button" aria-label="Chiudi">×</button></div></div><div class="calLegend"><span style="color:var(--red);font-size:16px">♥</span> Weekend con i figli</div><div class="calWeek"><span>L</span><span>M</span><span>M</span><span>G</span><span>V</span><span>S</span><span>D</span></div><div id="calGrid" class="calGrid"></div></div></div>
@@ -89,7 +89,7 @@ button{cursor:pointer}a:focus-visible,button:focus-visible{outline:3px solid var
 if("serviceWorker" in navigator){
  let reloading=false;
  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!reloading){reloading=true;location.reload()}});
- window.addEventListener("load",async()=>{try{const registration=await navigator.serviceWorker.register("./sw.js",{scope:"./",updateViaCache:"none"});await registration.update()}catch(e){}});
+ window.addEventListener("load",async()=>{try{const registration=await navigator.serviceWorker.register("./sw.js?v=74",{scope:"./",updateViaCache:"none"});await registration.update()}catch(e){}});
  document.addEventListener("visibilitychange",async()=>{if(!document.hidden){try{const r=await navigator.serviceWorker.getRegistration(location.href);if(r)await r.update()}catch(e){}}});
 }
 </script>
