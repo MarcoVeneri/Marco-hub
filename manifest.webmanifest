@@ -2,7 +2,7 @@
   "id": "./?hub=64",
   "name": "Marco Hub",
   "short_name": "Marco Hub",
-  "start_url": "./trace-ui-v77.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f4f6fa",
