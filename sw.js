@@ -1,8 +1,8 @@
-const VERSION="78";
+const VERSION="79";
 const CACHE="marco-hub-v"+VERSION+"-no-buoni";
 const scope=new URL(self.registration.scope);
-const HOME=new URL("trace-ui-v78.html",scope).href;
-const shellPaths=new Set(["","index.html","apple-home-v72.html","trace-ui.html","trace-ui-v74.html","trace-ui-v75.html","trace-ui-v76.html","trace-ui-v77.html","trace-ui-v78.html"].map(p=>new URL(p,scope).pathname));
+const HOME=new URL("trace-ui-v79.html",scope).href;
+const shellPaths=new Set(["","index.html","apple-home-v72.html","trace-ui.html","trace-ui-v74.html","trace-ui-v75.html","trace-ui-v76.html","trace-ui-v77.html","trace-ui-v78.html","trace-ui-v79.html"].map(p=>new URL(p,scope).pathname));
 const isHome=html=>html.includes('name="hub-build" content="'+VERSION+'"');
 async function freshHome(){
  const response=await fetch(HOME,{cache:"no-store"});
