@@ -1,4 +1,4 @@
-const CACHE='ritmo-v9-notifications',scope=new URL(self.registration.scope),ROOT=['./','./index.html','./manifest.webmanifest','./icon.svg'];
+const CACHE='ritmo-v10-recovery',scope=new URL(self.registration.scope),ROOT=['./','./index.html','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ROOT)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('ritmo-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{let u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==scope.origin||!u.pathname.startsWith(scope.pathname))return;e.respondWith((async()=>{let c=await caches.open(CACHE);try{let r=await fetch(e.request,{cache:e.request.mode==='navigate'?'no-cache':'default'});if(r.ok)await c.put(e.request,r.clone());return r}catch{return await c.match(e.request)||(e.request.mode==='navigate'?await c.match(new URL('index.html',scope)):null)||Response.error()}})())});
