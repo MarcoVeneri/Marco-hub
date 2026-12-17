@@ -1,4 +1,4 @@
-const VERSION="26";
+const VERSION="27";
 const CACHE="marco-flow-v"+VERSION;
 const scope=new URL(self.registration.scope);
 const shell=new URL("index.html",scope).href;
