@@ -1,4 +1,4 @@
-const VERSION="83";
+const VERSION="84";
 const CACHE="marco-hub-v"+VERSION+"-no-buoni";
 const scope=new URL(self.registration.scope);
 const HOME=new URL("trace-ui-v83.html",scope).href;
@@ -6,7 +6,7 @@ const shellPaths=new Set(["","index.html","apple-home-v72.html","trace-ui.html",
 const isHome=html=>html.includes('name="hub-build" content="'+VERSION+'"');
 async function freshHome(){
  const response=await fetch(HOME,{cache:"no-store"});
- if(!response.ok||!isHome(await response.clone().text()))throw Error("Shell v83 unavailable");
+ if(!response.ok||!isHome(await response.clone().text()))throw Error("Shell v84 unavailable");
  return response;
 }
 self.addEventListener("install",event=>event.waitUntil((async()=>{
