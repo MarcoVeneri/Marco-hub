@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="./hub-icon-180-v64.png?v=64">
 <title>Marco Hub</title>
 
-<meta name="hub-build" content="82">
+<meta name="hub-build" content="83">
 <meta name="hub-ui" content="f7-dec17">
 <style>
 /**
@@ -42,7 +42,10 @@
 :root{--sheet:white;--text:#17171b;--line:#ddd;--muted:#666;--accent:#007aff;--tint:#eee;--pink:#dd245b}
 .dark{--sheet:#252529;--text:white;--line:#444;--muted:#aaa}
 .page-content{background:#f2f2f7;color:#121216}.dark .page-content{background:#101012;color:white}
-main{max-width:560px;margin:auto;padding:calc(22px + env(safe-area-inset-top)) 18px 30px}
+main{max-width:560px;margin:auto;padding:calc(22px + env(safe-area-inset-top,0px)) 18px 30px}
+/* Keep the date, heading and theme control below the iOS status bar, including when a PWA reports a zero inset. */
+@media(max-width:849px) and (pointer:coarse){main{padding-top:max(60px,calc(env(safe-area-inset-top,0px) + 12px))}}
+@media(max-width:849px) and (display-mode:standalone), (max-width:849px) and (display-mode:fullscreen){main{padding-top:max(60px,calc(env(safe-area-inset-top,0px) + 12px))}}
 header{display:flex;align-items:center;justify-content:space-between}
 h1{font-size:35px;letter-spacing:-1.6px;margin:0;line-height:1.23}
 #day,.cap{font-size:13px;font-weight:600;color:#71717b}.dark #day,.dark .cap{color:#babaca}
@@ -97,7 +100,7 @@ document.querySelector('#theme').onclick=()=>root.classList.toggle('dark');
 if("serviceWorker" in navigator){
  let reloading=false;
  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!reloading){reloading=true;location.reload()}});
- window.addEventListener("load",async()=>{try{const registration=await navigator.serviceWorker.register("./sw.js?v=82",{scope:"./",updateViaCache:"none"});await registration.update()}catch(e){}});
+ window.addEventListener("load",async()=>{try{const registration=await navigator.serviceWorker.register("./sw.js?v=83",{scope:"./",updateViaCache:"none"});await registration.update()}catch(e){}});
  document.addEventListener("visibilitychange",async()=>{if(!document.hidden){try{const r=await navigator.serviceWorker.getRegistration(location.href);if(r)await r.update()}catch(e){}}});
 }
 </script>
