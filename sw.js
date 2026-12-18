@@ -1,12 +1,12 @@
-const VERSION="82";
+const VERSION="83";
 const CACHE="marco-hub-v"+VERSION+"-no-buoni";
 const scope=new URL(self.registration.scope);
-const HOME=new URL("trace-ui-v82.html",scope).href;
-const shellPaths=new Set(["","index.html","apple-home-v72.html","trace-ui.html","trace-ui-v74.html","trace-ui-v75.html","trace-ui-v76.html","trace-ui-v77.html","trace-ui-v78.html","trace-ui-v79.html","trace-ui-v80.html","trace-ui-v81.html","trace-ui-v82.html"].map(p=>new URL(p,scope).pathname));
+const HOME=new URL("trace-ui-v83.html",scope).href;
+const shellPaths=new Set(["","index.html","apple-home-v72.html","trace-ui.html","trace-ui-v74.html","trace-ui-v75.html","trace-ui-v76.html","trace-ui-v77.html","trace-ui-v78.html","trace-ui-v79.html","trace-ui-v80.html","trace-ui-v81.html","trace-ui-v82.html","trace-ui-v83.html"].map(p=>new URL(p,scope).pathname));
 const isHome=html=>html.includes('name="hub-build" content="'+VERSION+'"');
 async function freshHome(){
  const response=await fetch(HOME,{cache:"no-store"});
- if(!response.ok||!isHome(await response.clone().text()))throw Error("Shell v82 unavailable");
+ if(!response.ok||!isHome(await response.clone().text()))throw Error("Shell v83 unavailable");
  return response;
 }
 self.addEventListener("install",event=>event.waitUntil((async()=>{
