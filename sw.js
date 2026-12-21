@@ -1,4 +1,4 @@
-const VERSION="86";
+const VERSION="87";
 const CACHE="marco-hub-v"+VERSION+"-fast-start";
 const scope=new URL(self.registration.scope);
 const HOME=new URL("index.html",scope).href;
